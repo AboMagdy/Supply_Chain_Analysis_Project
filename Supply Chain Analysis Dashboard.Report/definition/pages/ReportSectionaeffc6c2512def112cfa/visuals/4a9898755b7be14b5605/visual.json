@@ -1,0 +1,246 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "4a9898755b7be14b5605",
+  "position": {
+    "x": 15.401069518716577,
+    "y": 105.49732620320856,
+    "z": 6001,
+    "height": 592.17112299465236,
+    "width": 592.94117647058818,
+    "tabOrder": 6001
+  },
+  "visual": {
+    "visualType": "esriVisual",
+    "query": {
+      "queryState": {
+        "Color": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Risk"
+                        }
+                      },
+                      "Property": "Product ID"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(Risk.Product ID)"
+            }
+          ]
+        },
+        "Location": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk"
+                    }
+                  },
+                  "Property": "Location"
+                }
+              },
+              "queryRef": "Risk.Location"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Risk"
+                        }
+                      },
+                      "Property": "Product ID"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(Risk.Product ID)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Risk"
+                      }
+                    },
+                    "Property": "Product ID"
+                  }
+                },
+                "Function": 5
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "mapObject": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"portalUrl\":\"https://www.arcgis.com\",\"version\":\"2.4\",\"isAuthorNamedUser\":false,\"map\":{\"webmap\":{\"is3d\":false,\"itemData\":{\"operationalLayers\":[{\"id\":\"MyLayer\",\"visibility\":true,\"opacity\":1,\"minScale\":0,\"maxScale\":0,\"refreshInterval\":0,\"title\":\"Power BI Layer\",\"objectIdField\":\"objectId\",\"type\":\"DataLayer\",\"layerType\":\"ArcGISFeatureLayer\",\"popupEnabled\":true,\"disablePopup\":false,\"visible\":true,\"geometryType\":\"point\",\"source\":[{\"attributes\":{},\"geometry\":{\"x\":0,\"y\":0,\"type\":\"point\",\"spatialReference\":{\"latestWkid\":3857,\"wkid\":102100}}}],\"spatialReference\":{\"latestWkid\":3857,\"wkid\":102100},\"esriMaps\":{\"isTimeEnabled\":\"false\",\"clusterInfo\":null,\"lastShareInfo\":null},\"timeInfo\":null,\"showLabels\":true,\"featureCollection\":{\"layers\":[{\"popupInfo\":{\"popupElements\":[{\"type\":\"fields\",\"fieldInfos\":[{\"fieldName\":\"Risk_Location\",\"isEditable\":true,\"label\":\"Location\",\"tooltip\":\"\",\"visible\":true},{\"fieldName\":\"CountNonNull_Risk_Product_20ID_\",\"format\":{\"digitSeparator\":true,\"places\":0},\"isEditable\":true,\"label\":\"Count of Product ID\",\"tooltip\":\"\",\"visible\":true},{\"fieldName\":\"ROW_ID\",\"format\":{\"digitSeparator\":true,\"places\":0},\"isEditable\":true,\"label\":\"ROW_ID\",\"tooltip\":\"\",\"visible\":true}]}],\"expressionInfos\":[],\"fieldInfos\":[{\"fieldName\":\"Risk_Location\",\"isEditable\":true,\"label\":\"Location\",\"tooltip\":\"\",\"visible\":true},{\"fieldName\":\"CountNonNull_Risk_Product_20ID_\",\"format\":{\"digitSeparator\":true,\"places\":0},\"isEditable\":true,\"label\":\"Count of Product ID\",\"tooltip\":\"\",\"visible\":true},{\"fieldName\":\"ROW_ID\",\"format\":{\"digitSeparator\":true,\"places\":0},\"isEditable\":true,\"label\":\"ROW_ID\",\"tooltip\":\"\",\"visible\":true}],\"title\":\"\",\"actions\":[]},\"effect\":null,\"layerDefinition\":{\"objectIdField\":\"objectId\",\"fields\":[{\"alias\":\"objectId\",\"editable\":false,\"name\":\"objectId\",\"nullable\":false,\"type\":\"esriFieldTypeOID\"},{\"alias\":\"Location\",\"editable\":true,\"length\":-1,\"name\":\"Risk_Location\",\"nullable\":true,\"type\":\"esriFieldTypeString\"},{\"alias\":\"Count of Product ID\",\"editable\":true,\"name\":\"CountNonNull_Risk_Product_20ID_\",\"nullable\":true,\"type\":\"esriFieldTypeInteger\"},{\"alias\":\"ROW_ID\",\"editable\":true,\"name\":\"ROW_ID\",\"nullable\":true,\"type\":\"esriFieldTypeInteger\"}],\"geometryType\":\"point\",\"drawingInfo\":{\"renderer\":{\"authoringInfo\":{\"classificationMethod\":\"esriClassifyManual\",\"type\":\"classedSize\"},\"type\":\"classBreaks\",\"visualVariables\":[{\"type\":\"colorInfo\",\"field\":\"CountNonNull_Risk_Product_20ID_\",\"stops\":[{\"color\":[248,227,194,255],\"value\":90},{\"color\":[229,153,140,255],\"value\":160},{\"color\":[216,104,104,255],\"value\":2330},{\"color\":[175,70,93,255],\"value\":3360},{\"color\":[135,35,81,255],\"value\":6316}]}],\"classBreakInfos\":[{\"classMaxValue\":0,\"symbol\":{\"type\":\"esriSMS\",\"color\":[0,184,170,153],\"angle\":0,\"xoffset\":0,\"yoffset\":0,\"size\":7.5,\"style\":\"esriSMSCircle\",\"outline\":{\"type\":\"esriSLS\",\"color\":[255,255,255,255],\"width\":0.75,\"style\":\"esriSLSSolid\"}}}],\"defaultSymbol\":{\"type\":\"esriSMS\",\"color\":[0,184,170,153],\"angle\":0,\"xoffset\":0,\"yoffset\":0,\"size\":7.5,\"style\":\"esriSMSCircle\",\"outline\":{\"type\":\"esriSLS\",\"color\":[255,255,255,255],\"width\":0.75,\"style\":\"esriSLSSolid\"}},\"minValue\":0},\"transparency\":0},\"featureReduction\":null,\"locationProvider\":{\"type\":\"cachedgeocode\",\"sourceCountry\":\"world\",\"targetSR\":102100,\"lookupFields\":[{\"lookupField\":\"SingleLine\",\"outField\":\"Risk_Location\"}],\"geocodeServiceUrl\":\"https://utility.arcgis.com/usrsvcs/appservices/L7zl5sI0W1hBHWRI/rest/services/World/GeocodeServer\"},\"minScale\":0,\"maxScale\":0,\"definitionExpression\":null,\"templates\":[{\"name\":\"New Feature\",\"description\":\"\",\"prototype\":{\"attributes\":{\"Risk_Location\":null,\"CountNonNull_Risk_Product_20ID_\":null,\"ROW_ID\":null}}}],\"elevationInfo\":null,\"name\":\"Power BI Layer\",\"type\":\"DataLayer\",\"queryParameters\":{\"tableId\":\"\"}},\"featureSet\":{\"features\":[{\"attributes\":{},\"geometry\":{\"x\":0,\"y\":0,\"type\":\"point\",\"spatialReference\":{\"latestWkid\":3857,\"wkid\":102100}}}]}}]}}],\"tables\":[],\"baseMap\":{\"baseMapLayers\":[{\"id\":\"VectorTile_8363\",\"title\":\"Light Gray Canvas Base\",\"layerType\":\"VectorTileLayer\",\"minScale\":0,\"maxScale\":0,\"styleUrl\":\"https://www.arcgis.com/sharing/rest/content/items/291da5eab3a0412593b66d384379f89f/resources/styles/root.json\"},{\"id\":\"VectorTile_9931\",\"title\":\"Light Gray Canvas Reference\",\"layerType\":\"VectorTileLayer\",\"minScale\":0,\"maxScale\":0,\"styleUrl\":\"https://www.arcgis.com/sharing/rest/content/items/1768e8369a214dfab4e2167d5c5f2454/resources/styles/root.json\",\"isReference\":true}],\"title\":\"Light Gray Canvas\"},\"version\":\"2.26\",\"authoringApp\":\"ArcGIS for Power BI\",\"bookmarks\":[],\"initialState\":{\"viewpoint\":{\"targetGeometry\":{\"spatialReference\":{\"latestWkid\":3857,\"wkid\":102100},\"xmin\":-21591668.136956014,\"ymin\":-20816564.934910964,\"xmax\":24040626.253056027,\"ymax\":23250299.115821075}}}}},\"webmapExtensions\":{\"format\":2}},\"embedCheckPassed\":false}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "layers": [
+        {
+          "properties": {}
+        }
+      ],
+      "geometryCache": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"key\":\"cachedgeocode@@world\",\"compressionMethod\":\"pako\",\"data\":\"H4sIAAAAAAAAA3XSwU7DMAwG4FdBOW+RHceO0zMXrpxAiEMYYZSNDnWbEEx9d9JU4kBLjlH91f6dizl+pFOb9rf5Jfe522TTXMznrn02DYJDgGFltvnwnk99m4+mebiY/WFTSg7dzbVpzPmYzO8XX2PxnWnWiCAS1NugLCtzbxofgkbvLQnwMKz+KG/pI3VzB5mBhNBGYD8xFBFZrUMhKIfmVhmoXbDWHlhDsKqKsZ4J1BjROavA7h/wqU/f7X5B5AiKiJZAw1iLVVyjAwGnFknC+B+VuXneLXgOo2MoEbGvDVKoYCiNa1TLwlDv59y2z+mU+6vNa9st7oNKgBKo7CNSRUuOriRhg480mmFh8HQ+nvq0bxdE9DGARLIanE5ju1g2VdpULlsb01jY8zb376n7WvCQRYVsSVLGYnAVFfGgKtaznxKeky99Gl/tTHRK0fmyV9UKTlmWJwCeaXxQtUk3DI/DD74Ql0UFAwAA\"}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Products by Country'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "51D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9b5bd5a3c35d3810ae71",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Risk"
+              }
+            },
+            "Property": "Location"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "r",
+              "Entity": "Risk",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "r"
+                              }
+                            },
+                            "Property": "Location"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'SouthAfrica'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "isHiddenInViewMode": true
+      }
+    ]
+  }
+}

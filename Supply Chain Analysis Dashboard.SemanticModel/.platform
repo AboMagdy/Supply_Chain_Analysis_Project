@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Supply Chain Analysis Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5cef81a9-7705-42f1-afdd-9b319546f6b0"
+  }
+}

@@ -1,0 +1,176 @@
+table 'Supply Analytics'
+	lineageTag: 7797bc66-08ed-4b6f-964e-c23cd71403ed
+
+	column 'Manufactured Goods %'
+		dataType: double
+		isHidden
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1615a828-ed32-4488-aeae-41b7b29fa66d
+		summarizeBy: sum
+		sourceColumn: Manufactured Goods %
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forecast Accuracy'
+		dataType: string
+		isHidden
+		displayFolder: Influencers
+		lineageTag: 5fcab997-f478-47a1-b470-905a9d3bf407
+		summarizeBy: none
+		sourceColumn: Forecast Accuracy
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forecast Bias'
+		dataType: string
+		isHidden
+		displayFolder: Influencers
+		lineageTag: 2765dfb5-75d2-412f-bfc4-0ee8f6e8ecf8
+		summarizeBy: none
+		sourceColumn: Forecast Bias
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Advertised'
+		dataType: string
+		isHidden
+		lineageTag: e55bdfca-30c3-4c38-8742-50192009f6c8
+		summarizeBy: none
+		sourceColumn: Product Advertised
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Multiple Retailers'
+		dataType: string
+		isHidden
+		lineageTag: 92a3ed57-85e6-44c9-afcb-b7dc483b8d24
+		summarizeBy: none
+		sourceColumn: Multiple Retailers
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Contacted'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6ca934f2-0dcb-47a0-9bd6-1bcbf2d18823
+		summarizeBy: sum
+		sourceColumn: Day Contacted
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product '
+		dataType: string
+		isHidden
+		lineageTag: 4fcb08ef-dcfb-4c0f-89c3-d083a937a838
+		summarizeBy: none
+		sourceColumn: "Product "
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manufactured (%)' = If('Supply Analytics'[Manufactured Goods %] <=0.9, ">125%", if('Supply Analytics'[Manufactured Goods %] >0.9 && [Manufactured Goods %] <= 1.2, "Between 100%-125%", if('Supply Analytics'[Manufactured Goods %] > 1.2 && [Manufactured Goods %] <= 1.2, "Between 75%-100%", "<75%")))
+		isHidden
+		lineageTag: 6c68a944-38f8-4343-8e31-cea4865c0905
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Levels'
+		dataType: string
+		isHidden
+		lineageTag: 4be0b081-5f7a-47ca-aec1-9c45619f37c7
+		summarizeBy: none
+		sourceColumn: Inventory Levels
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manufactured Goods' = If('Supply Analytics'[Manufactured Goods %] <=1.1, ">100%", "<70%")
+		isHidden
+		displayFolder: Influencers
+		lineageTag: 0b7f9c14-ebbf-49df-8b45-92c00e46605b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Demand Type'
+		dataType: string
+		isHidden
+		displayFolder: Influencers
+		lineageTag: de854669-9894-4e40-8fac-fcaa077d5212
+		summarizeBy: none
+		sourceColumn: Demand Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manufactured Goods (%)'
+		dataType: string
+		isHidden
+		lineageTag: 4a063470-5f69-4900-8e0a-580c66ead54f
+		summarizeBy: none
+		sourceColumn: Manufactured Goods (%)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		isHidden
+		lineageTag: 3386ab61-1b98-41f4-9654-ba2789ed8176
+		summarizeBy: none
+		sourceColumn: Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Plant
+		dataType: string
+		isHidden
+		lineageTag: eecca97e-5618-41f4-a314-831260fc5bfe
+		summarizeBy: none
+		sourceColumn: Plant
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Supply Analytics-b415f3eb-76cb-4172-90fb-8e97ed3589f0' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Justyna\Documents\MBAS 2019\Backorders2.xlsx"), null, true),
+				    #"bank-full2_Sheet" = Source{[Item="Backorders",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"bank-full2_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Manufactured Goods %", type number}, {"Demand Type", type text}, {"Forecast Accuracy", type text}, {"Forecast Bias", type text}, {"Product Advertised", type text}, {"Multiple Retailers", type text}, {"Type", type text}, {"Day Contacted", Int64.Type}, {"Plant", type text}, {"Product ", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Manufactured Goods"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_Id = 6a570876-50cb-4351-a1c2-3b1ea0291c67
+
+	annotation LinkedQueryName = Supply Analytics
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

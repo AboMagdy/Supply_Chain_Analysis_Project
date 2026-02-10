@@ -1,0 +1,46 @@
+table Month
+	isHidden
+	lineageTag: 0511819e-685c-474c-81ef-aabc4f44378a
+
+	column ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a97fe4e-74d6-4949-9602-f2ce27931f92
+		summarizeBy: none
+		sourceColumn: ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		isHidden
+		lineageTag: 4dad92fa-873d-4866-b8e1-798c7af3f110
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Month-18692bd2-081e-439c-860a-48a4b29964ea = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlfSUfJKzCtNLKpUitWJVrIA8t1Sk4rgApZAAd/EouQMMM/QAMh1LCjKzIFwDcGyEJWGRiCzSvNSY/JAJEQMLJQDUQCSdyxNLy0uAXONgdzg1IKS1Nyk1CKwiAlQxD+5JB/GNwXy/fLLEArMgAIuqclQgVgA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type text) meta [Serialized.Text = true]) in type table [ID = _t, Month = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"ID", Int64.Type}, {"Month", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","June#(lf)June","June",Replacer.ReplaceText,{"Month"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_Id = c98ab75f-c83d-44a1-a4bf-4e032768be40
+
+	annotation LinkedQueryName = Month
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
